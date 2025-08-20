@@ -1,0 +1,134 @@
+<div class="checkout-container">
+  <!-- Header -->
+  <div class="header">
+    <div class="container">
+      <div class="header-content">
+        <button (click)="goBack()" class="back-button">← Volver</button>
+        <h1>Finalizar Pedido</h1>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="checkout-content">
+      <!-- Form Section -->
+      <div class="form-section">
+        <div class="form-container">
+          <h2 class="form-title">Información de contacto</h2>
+          
+          <form (ngSubmit)="onSubmit()" class="checkout-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name" class="form-label">Nombre completo</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  [(ngModel)]="userInfo.name"
+                  required
+                  class="form-input"
+                  placeholder="Tu nombre completo"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="email" class="form-label">Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  [(ngModel)]="userInfo.email"
+                  required
+                  class="form-input"
+                  placeholder="tu@email.com"
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone" class="form-label">Teléfono</label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  [(ngModel)]="userInfo.phone"
+                  required
+                  class="form-input"
+                  placeholder="+56 9 1234 5678"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="address" class="form-label">Dirección</label>
+                <input
+                  type="text"
+                  id="address"
+                  name="address"
+                  [(ngModel)]="userInfo.address"
+                  required
+                  class="form-input"
+                  placeholder="Tu dirección completa"
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="paymentMethod" class="form-label">Método de pago</label>
+              <select
+                id="paymentMethod"
+                name="paymentMethod"
+                [(ngModel)]="paymentMethod"
+                required
+                class="form-select"
+              >
+                <option value="">Selecciona un método de pago</option>
+                <option value="card">Tarjeta de crédito/débito</option>
+                <option value="paypal">PayPal</option>
+                <option value="cash">Efectivo</option>
+              </select>
+            </div>
+
+            <button type="submit" class="submit-button">
+              Confirmar pedido
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Order Summary -->
+      <div class="order-summary-section">
+        <div class="order-summary-container">
+          <h2 class="summary-title">Resumen del pedido</h2>
+          
+          <div class="order-items">
+            <div *ngFor="let item of cartItems" class="order-item">
+              <div class="item-info">
+                <div class="item-image">
+                  <img [src]="item.image" [alt]="item.name" class="item-img" />
+                </div>
+                
+                <div class="item-details">
+                  <h3 class="item-name">{{ item.name }}</h3>
+                  <p class="item-provider">{{ item.providerName }}</p>
+                  <p class="item-quantity">Cantidad: {{ item.quantity }}</p>
+                </div>
+              </div>
+              
+              <div class="item-price">
+                {{ formatPrice(item.price * item.quantity) }}
+              </div>
+            </div>
+          </div>
+          
+          <div class="order-total">
+            <div class="total-row">
+              <span class="total-label">Total:</span>
+              <span class="total-amount">{{ formatPrice(cartTotal) }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

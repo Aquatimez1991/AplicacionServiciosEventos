@@ -1,0 +1,96 @@
+<div class="home-container">
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-content">
+        <div class="header-text">
+          <h1>PartyApp</h1>
+          <p>Organiza el evento perfecto</p>
+        </div>
+        <div class="header-actions">
+          <button (click)="navigateToCart()" class="cart-button">
+            🛒 Carrito ({{ cartItemCount }})
+          </button>
+          <div *ngIf="!isAuthenticated" class="auth-buttons">
+            <button (click)="navigateToLogin()" class="login-button">
+              👤 Iniciar Sesión
+            </button>
+          </div>
+          <div *ngIf="isAuthenticated" class="user-menu">
+            <button (click)="navigateToProfile()" class="profile-button">
+              👤 {{ currentUser?.name }}
+            </button>
+            <button (click)="logout()" class="logout-button">
+              🚪 Cerrar Sesión
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search and Filters Section -->
+    <div class="search-filters-section">
+      <!-- Search Bar -->
+      <div class="search-container">
+        <input
+          type="text"
+          placeholder="Buscar proveedores..."
+          [(ngModel)]="searchQuery"
+          (input)="onSearchChange()"
+          class="search-input"
+        />
+      </div>
+
+      <!-- Categories -->
+      <div class="categories-container">
+        <div class="categories-scroll">
+          <button
+            *ngFor="let category of categories"
+            [class.selected]="selectedCategory === category.id"
+            (click)="selectCategory(category.id)"
+            class="category-button"
+          >
+            <span class="category-icon">{{ category.icon }}</span>
+            {{ category.name }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Providers List -->
+    <div class="providers-section">
+      <div class="providers-grid">
+        <div *ngFor="let provider of filteredProviders" class="provider-card" (click)="navigateToProvider(provider.id)">
+          <div class="provider-image">
+            <img [src]="provider.image" [alt]="provider.name" />
+            <div class="provider-rating">
+              ⭐ {{ provider.rating }}
+            </div>
+          </div>
+          
+          <div class="provider-content">
+            <div class="provider-header">
+              <h3 class="provider-name">{{ provider.name }}</h3>
+              <div class="delivery-badge">
+                {{ provider.deliveryTime }}
+              </div>
+            </div>
+            
+            <div class="provider-info">
+              <div class="provider-location">
+                📍 {{ provider.location }}
+              </div>
+              <div class="provider-reviews">
+                ⭐ {{ provider.reviewCount }} reseñas
+              </div>
+            </div>
+            
+            <button (click)="navigateToProvider(provider.id); $event.stopPropagation()" class="view-services-button">
+              Ver servicios
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

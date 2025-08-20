@@ -1,0 +1,298 @@
+<div class="login-container">
+  <div class="container">
+    <div class="login-content">
+      <!-- Logo y Header -->
+      <div class="login-header">
+        <div class="logo">
+          <h1>🎉 PartyApp</h1>
+          <p>Organiza el evento perfecto</p>
+        </div>
+      </div>
+
+      <!-- Formulario Principal -->
+      <div class="login-form-container">
+        <div class="form-card">
+          <!-- Tabs para Login/Registro -->
+          <div class="form-tabs">
+            <button 
+              [class.active]="!isRegistering" 
+              (click)="toggleMode()" 
+              class="tab-button"
+            >
+              Iniciar Sesión
+            </button>
+            <button 
+              [class.active]="isRegistering" 
+              (click)="toggleMode()" 
+              class="tab-button"
+            >
+              Registrarse
+            </button>
+          </div>
+
+          <!-- Mensajes de Error/Success -->
+          <div *ngIf="errorMessage" class="error-message">
+            {{ errorMessage }}
+          </div>
+          
+          <div *ngIf="successMessage" class="success-message">
+            {{ successMessage }}
+          </div>
+
+          <!-- Formulario de Login -->
+          <form *ngIf="!isRegistering" (ngSubmit)="onLogin()" class="login-form">
+            <div class="form-group">
+              <label for="loginEmail" class="form-label">Email</label>
+              <input
+                type="email"
+                id="loginEmail"
+                name="email"
+                [(ngModel)]="loginData.email"
+                required
+                class="form-input"
+                placeholder="tu@email.com"
+                [disabled]="isLoading"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="loginPassword" class="form-label">Contraseña</label>
+              <input
+                type="password"
+                id="loginPassword"
+                name="password"
+                [(ngModel)]="loginData.password"
+                required
+                class="form-input"
+                placeholder="Tu contraseña"
+                [disabled]="isLoading"
+              />
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="submit-button" [disabled]="isLoading">
+                <span *ngIf="!isLoading">Iniciar Sesión</span>
+                <span *ngIf="isLoading">Iniciando...</span>
+              </button>
+            </div>
+
+            <div class="forgot-password">
+              <button type="button" (click)="forgotPassword()" class="link-button">
+                ¿Olvidaste tu contraseña?
+              </button>
+            </div>
+          </form>
+
+          <!-- Formulario de Registro -->
+          <form *ngIf="isRegistering" (ngSubmit)="onRegister()" class="register-form">
+            <!-- Selección de Rol -->
+            <div class="role-selection">
+              <h4>¿Cómo quieres registrarte?</h4>
+              <div class="role-buttons">
+                <button 
+                  type="button"
+                  [class.active]="registerData.role === 'user'" 
+                  (click)="changeRole('user')" 
+                  class="role-button"
+                >
+                  👤 Como Usuario
+                </button>
+                <button 
+                  type="button"
+                  [class.active]="registerData.role === 'provider'" 
+                  (click)="changeRole('provider')" 
+                  class="role-button"
+                >
+                  🏢 Como Proveedor
+                </button>
+              </div>
+            </div>
+
+            <!-- Campos básicos -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="registerName" class="form-label">Nombre completo *</label>
+                <input
+                  type="text"
+                  id="registerName"
+                  name="name"
+                  [(ngModel)]="registerData.name"
+                  required
+                  class="form-input"
+                  placeholder="Tu nombre completo"
+                  [disabled]="isLoading"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="registerEmail" class="form-label">Email *</label>
+                <input
+                  type="email"
+                  id="registerEmail"
+                  name="email"
+                  [(ngModel)]="registerData.email"
+                  required
+                  class="form-input"
+                  placeholder="tu@email.com"
+                  [disabled]="isLoading"
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="registerPassword" class="form-label">Contraseña *</label>
+                <input
+                  type="password"
+                  id="registerPassword"
+                  name="password"
+                  [(ngModel)]="registerData.password"
+                  required
+                  class="form-input"
+                  placeholder="Mínimo 6 caracteres"
+                  [disabled]="isLoading"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="confirmPassword" class="form-label">Confirmar contraseña *</label>
+                <input
+                  type="password"
+                  id="confirmPassword"
+                  name="confirmPassword"
+                  [(ngModel)]="registerData.confirmPassword"
+                  required
+                  class="form-input"
+                  placeholder="Repite tu contraseña"
+                  [disabled]="isLoading"
+                />
+              </div>
+            </div>
+
+            <!-- Campos específicos para proveedores -->
+            <div *ngIf="registerData.role === 'provider'" class="provider-fields">
+              <h4>Información del Negocio</h4>
+              
+              <div class="form-group">
+                <label for="businessName" class="form-label">Nombre del negocio *</label>
+                <input
+                  type="text"
+                  id="businessName"
+                  name="businessName"
+                  [(ngModel)]="registerData.businessName"
+                  required
+                  class="form-input"
+                  placeholder="Nombre de tu empresa o negocio"
+                  [disabled]="isLoading"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="description" class="form-label">Descripción del negocio *</label>
+                <textarea
+                  id="description"
+                  name="description"
+                  [(ngModel)]="registerData.description"
+                  required
+                  class="form-input"
+                  placeholder="Describe los servicios que ofreces"
+                  rows="3"
+                  [disabled]="isLoading"
+                ></textarea>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="category" class="form-label">Categoría *</label>
+                  <select
+                    id="category"
+                    name="category"
+                    [(ngModel)]="registerData.category"
+                    required
+                    class="form-input"
+                    [disabled]="isLoading"
+                  >
+                    <option value="">Selecciona una categoría</option>
+                    <option *ngFor="let category of categories" [value]="category">
+                      {{ category }}
+                    </option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="phone" class="form-label">Teléfono</label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    [(ngModel)]="registerData.phone"
+                    class="form-input"
+                    placeholder="+56 9 1234 5678"
+                    [disabled]="isLoading"
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="address" class="form-label">Dirección</label>
+                <input
+                  type="text"
+                  id="address"
+                  name="address"
+                  [(ngModel)]="registerData.address"
+                  class="form-input"
+                  placeholder="Dirección de tu negocio"
+                  [disabled]="isLoading"
+                />
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="submit-button" [disabled]="isLoading">
+                <span *ngIf="!isLoading">
+                  {{ registerData.role === 'provider' ? 'Registrar Negocio' : 'Crear cuenta' }}
+                </span>
+                <span *ngIf="isLoading">
+                  {{ registerData.role === 'provider' ? 'Registrando...' : 'Creando cuenta...' }}
+                </span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Separador -->
+          <div class="divider">
+            <span>o</span>
+          </div>
+
+          <!-- Botones de Redes Sociales -->
+          <div class="social-buttons">
+            <button 
+              (click)="loginWithGoogle()" 
+              class="social-button google-button"
+              [disabled]="isLoading"
+            >
+              <span class="social-icon">🔍</span>
+              Continuar con Google
+            </button>
+
+            <button 
+              (click)="loginWithFacebook()" 
+              class="social-button facebook-button"
+              [disabled]="isLoading"
+            >
+              <span class="social-icon">📘</span>
+              Continuar con Facebook
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Información adicional -->
+      <div class="login-footer">
+        <p class="footer-text">
+          Al registrarte, aceptas nuestros <a href="#" class="link">Términos de Servicio</a> y <a href="#" class="link">Política de Privacidad</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

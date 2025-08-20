@@ -1,0 +1,538 @@
+<div class="provider-profile-container">
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-content">
+        <button (click)="navigateToHome()" class="back-button">
+          ← Volver al Inicio
+        </button>
+        <h1>Panel de Proveedor</h1>
+        <button (click)="logout()" class="logout-button">
+          🚪 Cerrar Sesión
+        </button>
+      </div>
+    </div>
+
+    <!-- Información del proveedor -->
+    <div class="provider-info-card">
+      <div class="provider-avatar">
+        <img [src]="currentProvider?.avatar || 'https://via.placeholder.com/100/ff6b35/ffffff?text=P'" alt="Avatar" />
+      </div>
+      <div class="provider-details">
+        <h2>{{ currentProvider?.businessName || currentProvider?.name }}</h2>
+        <p class="provider-email">{{ currentProvider?.email }}</p>
+        <p class="provider-role">🏢 Proveedor de Servicios</p>
+        <p class="provider-category" *ngIf="currentProvider?.category">
+          📂 {{ currentProvider!.category }}
+        </p>
+        <p class="provider-join-date" *ngIf="currentProvider?.createdAt">
+          Miembro desde {{ formatDate(currentProvider!.createdAt!) }}
+        </p>
+      </div>
+      <div class="provider-stats" *ngIf="currentProvider">
+        <div class="stat">
+          <span class="stat-number">{{ currentProvider.services?.length || 0 }}</span>
+          <span class="stat-label">Servicios</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">{{ orders.length }}</span>
+          <span class="stat-label">Pedidos</span>
+        </div>
+        <div class="stat" *ngIf="currentProvider.rating">
+          <span class="stat-number">{{ currentProvider.rating }}/5</span>
+          <span class="stat-label">Calificación</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navegación de secciones -->
+    <div class="section-navigation">
+      <button 
+        [class.active]="activeSection === 'profile'"
+        (click)="setActiveSection('profile')"
+        class="nav-button"
+      >
+        👤 Perfil
+      </button>
+      <button 
+        [class.active]="activeSection === 'services'"
+        (click)="setActiveSection('services')"
+        class="nav-button"
+      >
+        🛠️ Mis Servicios
+      </button>
+      <button 
+        [class.active]="activeSection === 'orders'"
+        (click)="setActiveSection('orders')"
+        class="nav-button"
+      >
+        📋 Pedidos Recibidos
+      </button>
+      <button 
+        [class.active]="activeSection === 'password'"
+        (click)="setActiveSection('password')"
+        class="nav-button"
+      >
+        🔒 Contraseña
+      </button>
+      <button 
+        [class.active]="activeSection === 'delete'"
+        (click)="setActiveSection('delete')"
+        class="nav-button danger"
+      >
+        🗑️ Eliminar Cuenta
+      </button>
+    </div>
+
+    <!-- Mensajes de error y éxito -->
+    <div class="messages" *ngIf="errorMessage || successMessage">
+      <div class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+      <div class="success-message" *ngIf="successMessage">
+        {{ successMessage }}
+      </div>
+    </div>
+
+    <!-- Contenido de las secciones -->
+    <div class="section-content">
+      
+      <!-- Sección: Perfil -->
+      <div *ngIf="activeSection === 'profile'" class="profile-section">
+        <h3>Editar Información del Negocio</h3>
+        <form (ngSubmit)="updateProfile()" class="profile-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name" class="form-label">Nombre completo *</label>
+              <input 
+                type="text" 
+                id="name" 
+                name="name" 
+                [(ngModel)]="profileData.name" 
+                required 
+                class="form-input" 
+                placeholder="Tu nombre completo"
+                [disabled]="isLoading"
+              />
+            </div>
+            <div class="form-group">
+              <label for="email" class="form-label">Email *</label>
+              <input 
+                type="email" 
+                id="email" 
+                name="email" 
+                [(ngModel)]="profileData.email" 
+                required 
+                class="form-input" 
+                placeholder="tu@email.com"
+                [disabled]="isLoading"
+              />
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="businessName" class="form-label">Nombre del negocio *</label>
+            <input 
+              type="text" 
+              id="businessName" 
+              name="businessName" 
+              [(ngModel)]="profileData.businessName" 
+              required 
+              class="form-input" 
+              placeholder="Nombre de tu empresa o negocio"
+              [disabled]="isLoading"
+            />
+          </div>
+          
+          <div class="form-group">
+            <label for="description" class="form-label">Descripción del negocio *</label>
+            <textarea 
+              id="description" 
+              name="description" 
+              [(ngModel)]="profileData.description" 
+              required 
+              class="form-input" 
+              placeholder="Describe los servicios que ofreces"
+              rows="3"
+              [disabled]="isLoading"
+            ></textarea>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="category" class="form-label">Categoría *</label>
+              <select 
+                id="category" 
+                name="category" 
+                [(ngModel)]="profileData.category" 
+                required 
+                class="form-input"
+                [disabled]="isLoading"
+              >
+                <option value="">Selecciona una categoría</option>
+                <option *ngFor="let category of categories" [value]="category">
+                  {{ category }}
+                </option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="phone" class="form-label">Teléfono</label>
+              <input 
+                type="tel" 
+                id="phone" 
+                name="phone" 
+                [(ngModel)]="profileData.phone" 
+                class="form-input" 
+                placeholder="+56 9 1234 5678"
+                [disabled]="isLoading"
+              />
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="address" class="form-label">Dirección</label>
+            <input 
+              type="text" 
+              id="address" 
+              name="address" 
+              [(ngModel)]="profileData.address" 
+              class="form-input" 
+              placeholder="Dirección de tu negocio"
+              [disabled]="isLoading"
+            />
+          </div>
+          
+          <div class="form-actions">
+            <button type="submit" class="submit-button" [disabled]="isLoading">
+              <span *ngIf="!isLoading">Actualizar Perfil</span>
+              <span *ngIf="isLoading">Actualizando...</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Sección: Servicios -->
+      <div *ngIf="activeSection === 'services'" class="services-section">
+        <div class="services-header">
+          <h3>Gestionar Mis Servicios</h3>
+          <button 
+            (click)="cancelEditService()" 
+            *ngIf="isEditingService"
+            class="cancel-button"
+          >
+            Cancelar Edición
+          </button>
+        </div>
+
+        <!-- Formulario para crear/editar servicio -->
+        <div class="service-form-container">
+          <h4>{{ isEditingService ? 'Editar Servicio' : 'Crear Nuevo Servicio' }}</h4>
+          <form (ngSubmit)="isEditingService ? updateService() : createService()" class="service-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="serviceName" class="form-label">Nombre del servicio *</label>
+                <input 
+                  type="text" 
+                  id="serviceName" 
+                  name="serviceName" 
+                  [(ngModel)]="serviceData.name" 
+                  required 
+                  class="form-input" 
+                  placeholder="Ej: DJ para eventos"
+                  [disabled]="isCreatingService"
+                />
+              </div>
+              <div class="form-group">
+                <label for="serviceCategory" class="form-label">Categoría *</label>
+                <select 
+                  id="serviceCategory" 
+                  name="serviceCategory" 
+                  [(ngModel)]="serviceData.category" 
+                  required 
+                  class="form-input"
+                  [disabled]="isCreatingService"
+                >
+                  <option value="">Selecciona una categoría</option>
+                  <option *ngFor="let category of categories" [value]="category">
+                    {{ category }}
+                  </option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="serviceDescription" class="form-label">Descripción *</label>
+              <textarea 
+                id="serviceDescription" 
+                name="serviceDescription" 
+                [(ngModel)]="serviceData.description" 
+                required 
+                class="form-input" 
+                placeholder="Describe detalladamente tu servicio"
+                rows="3"
+                [disabled]="isCreatingService"
+              ></textarea>
+            </div>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="servicePrice" class="form-label">Precio (CLP) *</label>
+                <input 
+                  type="number" 
+                  id="servicePrice" 
+                  name="servicePrice" 
+                  [(ngModel)]="serviceData.price" 
+                  required 
+                  class="form-input" 
+                  placeholder="50000"
+                  min="0"
+                  [disabled]="isCreatingService"
+                />
+              </div>
+              <div class="form-group">
+                <label for="serviceDuration" class="form-label">Duración *</label>
+                <input 
+                  type="text" 
+                  id="serviceDuration" 
+                  name="serviceDuration" 
+                  [(ngModel)]="serviceData.duration" 
+                  required 
+                  class="form-input" 
+                  placeholder="Ej: 4 horas"
+                  [disabled]="isCreatingService"
+                />
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="serviceImage" class="form-label">URL de imagen</label>
+              <input 
+                type="url" 
+                id="serviceImage" 
+                name="serviceImage" 
+                [(ngModel)]="serviceData.image" 
+                class="form-input" 
+                placeholder="https://ejemplo.com/imagen.jpg"
+                [disabled]="isCreatingService"
+              />
+            </div>
+            
+            <div class="form-group">
+              <label class="checkbox-label">
+                <input 
+                  type="checkbox" 
+                  [(ngModel)]="serviceData.isActive" 
+                  name="isActive"
+                  [disabled]="isCreatingService"
+                />
+                Servicio activo
+              </label>
+            </div>
+            
+            <div class="form-actions">
+              <button type="submit" class="submit-button" [disabled]="isCreatingService">
+                <span *ngIf="!isCreatingService">
+                  {{ isEditingService ? 'Actualizar Servicio' : 'Crear Servicio' }}
+                </span>
+                <span *ngIf="isCreatingService">
+                  {{ isEditingService ? 'Actualizando...' : 'Creando...' }}
+                </span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Lista de servicios -->
+        <div class="services-list" *ngIf="currentProvider?.services && currentProvider!.services!.length > 0">
+          <h4>Mis Servicios</h4>
+          <div class="services-grid">
+            <div *ngFor="let service of currentProvider!.services!" class="service-card">
+              <div class="service-image">
+                <img [src]="service.image" [alt]="service.name" />
+                <div class="service-status" [class.active]="service.isActive">
+                  {{ service.isActive ? 'Activo' : 'Inactivo' }}
+                </div>
+              </div>
+              <div class="service-content">
+                <h5>{{ service.name }}</h5>
+                <p class="service-description">{{ service.description }}</p>
+                <div class="service-details">
+                  <span class="service-price">{{ formatPrice(service.price) }}</span>
+                  <span class="service-duration">⏱️ {{ service.duration }}</span>
+                </div>
+                <div class="service-category">📂 {{ service.category }}</div>
+                <div class="service-actions">
+                  <button (click)="editService(service)" class="edit-button">
+                    ✏️ Editar
+                  </button>
+                  <button (click)="deleteService(service.id)" class="delete-button">
+                    🗑️ Eliminar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Estado vacío -->
+        <div class="empty-state" *ngIf="!currentProvider?.services || currentProvider!.services!.length === 0">
+          <div class="empty-icon">🛠️</div>
+          <h4>No tienes servicios creados</h4>
+          <p>Crea tu primer servicio para comenzar a recibir pedidos</p>
+        </div>
+      </div>
+
+      <!-- Sección: Pedidos -->
+      <div *ngIf="activeSection === 'orders'" class="orders-section">
+        <h3>Pedidos Recibidos</h3>
+        
+        <div class="orders-list" *ngIf="orders.length > 0">
+          <div *ngFor="let order of orders" class="order-card">
+            <div class="order-header">
+              <div class="order-info">
+                <h5>Pedido #{{ order.id }}</h5>
+                <p class="order-date">{{ formatDate(order.createdAt) }}</p>
+              </div>
+              <div class="order-status" [class]="getOrderStatus(order.status).class">
+                {{ getOrderStatus(order.status).text }}
+              </div>
+            </div>
+            
+            <div class="order-details">
+              <div class="order-items">
+                <h6>Servicios solicitados:</h6>
+                <div *ngFor="let item of order.items" class="order-item">
+                  <span class="item-name">{{ item.service.name }}</span>
+                  <span class="item-price">{{ formatPrice(item.service.price) }}</span>
+                </div>
+              </div>
+              
+              <div class="order-total">
+                <strong>Total: {{ formatPrice(order.total) }}</strong>
+              </div>
+              
+              <div class="order-customer">
+                <h6>Cliente:</h6>
+                <p>{{ order.user.name }}</p>
+                <p>{{ order.user.email }}</p>
+                <p *ngIf="order.user.phone">{{ order.user.phone }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Estado vacío -->
+        <div class="empty-state" *ngIf="orders.length === 0 && !isLoadingOrders">
+          <div class="empty-icon">📋</div>
+          <h4>No hay pedidos recibidos</h4>
+          <p>Cuando los clientes soliciten tus servicios, aparecerán aquí</p>
+        </div>
+
+        <!-- Estado de carga -->
+        <div class="loading-state" *ngIf="isLoadingOrders">
+          <div class="loading-spinner"></div>
+          <p>Cargando pedidos...</p>
+        </div>
+      </div>
+
+      <!-- Sección: Cambiar contraseña -->
+      <div *ngIf="activeSection === 'password'" class="password-section">
+        <h3>Cambiar Contraseña</h3>
+        <form (ngSubmit)="changePassword()" class="password-form">
+          <div class="form-group">
+            <label for="currentPassword" class="form-label">Contraseña actual *</label>
+            <input 
+              type="password" 
+              id="currentPassword" 
+              name="currentPassword" 
+              [(ngModel)]="passwordData.currentPassword" 
+              required 
+              class="form-input" 
+              placeholder="Tu contraseña actual"
+              [disabled]="isLoading"
+            />
+          </div>
+          
+          <div class="form-group">
+            <label for="newPassword" class="form-label">Nueva contraseña *</label>
+            <input 
+              type="password" 
+              id="newPassword" 
+              name="newPassword" 
+              [(ngModel)]="passwordData.newPassword" 
+              required 
+              class="form-input" 
+              placeholder="Mínimo 6 caracteres"
+              [disabled]="isLoading"
+            />
+          </div>
+          
+          <div class="form-group">
+            <label for="confirmPassword" class="form-label">Confirmar nueva contraseña *</label>
+            <input 
+              type="password" 
+              id="confirmPassword" 
+              name="confirmPassword" 
+              [(ngModel)]="passwordData.confirmPassword" 
+              required 
+              class="form-input" 
+              placeholder="Repite la nueva contraseña"
+              [disabled]="isLoading"
+            />
+          </div>
+          
+          <div class="form-actions">
+            <button type="submit" class="submit-button" [disabled]="isLoading">
+              <span *ngIf="!isLoading">Cambiar Contraseña</span>
+              <span *ngIf="isLoading">Cambiando...</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Sección: Eliminar cuenta -->
+      <div *ngIf="activeSection === 'delete'" class="delete-section">
+        <div class="warning-card">
+          <div class="warning-icon">⚠️</div>
+          <h3>Eliminar Cuenta</h3>
+          <p>Esta acción es irreversible. Se eliminarán todos tus datos, servicios y pedidos.</p>
+        </div>
+        
+        <form (ngSubmit)="deleteAccount()" class="delete-form">
+          <div class="form-group">
+            <label for="deletePassword" class="form-label">Contraseña *</label>
+            <input 
+              type="password" 
+              id="deletePassword" 
+              name="deletePassword" 
+              [(ngModel)]="deleteData.password" 
+              required 
+              class="form-input" 
+              placeholder="Tu contraseña para confirmar"
+              [disabled]="isLoading"
+            />
+          </div>
+          
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input 
+                type="checkbox" 
+                [(ngModel)]="deleteData.confirmDelete" 
+                name="confirmDelete"
+                [disabled]="isLoading"
+              />
+              Confirmo que quiero eliminar mi cuenta permanentemente
+            </label>
+          </div>
+          
+          <div class="form-actions">
+            <button type="submit" class="submit-button danger" [disabled]="isLoading">
+              <span *ngIf="!isLoading">Eliminar Cuenta</span>
+              <span *ngIf="isLoading">Eliminando...</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

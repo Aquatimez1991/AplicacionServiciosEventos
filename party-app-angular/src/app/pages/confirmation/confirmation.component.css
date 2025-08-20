@@ -1,0 +1,448 @@
+.confirmation-container {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, rgba(255, 107, 53, 0.1), rgba(255, 210, 63, 0.1));
+  padding: 2rem 0;
+}
+
+@media (min-width: 768px) {
+  .confirmation-container {
+    padding: 3rem 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .confirmation-container {
+    padding: 4rem 0;
+  }
+}
+
+.confirmation-content {
+  max-width: 800px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+@media (min-width: 768px) {
+  .confirmation-content {
+    padding: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .confirmation-content {
+    padding: 4rem;
+  }
+}
+
+/* Success Icon */
+.success-icon {
+  text-align: center;
+  font-size: 4rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .success-icon {
+    font-size: 5rem;
+    margin-bottom: 2rem;
+  }
+}
+
+/* Success Message */
+.success-message {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+@media (min-width: 768px) {
+  .success-message {
+    margin-bottom: 4rem;
+  }
+}
+
+.success-title {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #333;
+  margin: 0 0 1rem 0;
+}
+
+@media (min-width: 768px) {
+  .success-title {
+    font-size: 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .success-title {
+    font-size: 3rem;
+  }
+}
+
+.success-description {
+  font-size: 1.125rem;
+  color: #666;
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .success-description {
+    font-size: 1.25rem;
+  }
+}
+
+/* Order Details */
+.order-details {
+  margin-bottom: 3rem;
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .order-details {
+    margin-bottom: 4rem;
+    padding: 2rem;
+  }
+}
+
+.details-title {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #333;
+  margin: 0 0 1.5rem 0;
+}
+
+@media (min-width: 768px) {
+  .details-title {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+  }
+}
+
+.details-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .details-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+}
+
+@media (min-width: 768px) {
+  .detail-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 1.5rem;
+  }
+}
+
+.detail-label {
+  font-weight: 600;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+@media (min-width: 768px) {
+  .detail-label {
+    font-size: 1rem;
+  }
+}
+
+.detail-value {
+  font-weight: bold;
+  color: #333;
+  font-size: 1rem;
+}
+
+@media (min-width: 768px) {
+  .detail-value {
+    font-size: 1.125rem;
+  }
+}
+
+/* Contact Information */
+.contact-info {
+  margin-bottom: 3rem;
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .contact-info {
+    margin-bottom: 4rem;
+    padding: 2rem;
+  }
+}
+
+.contact-title {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #333;
+  margin: 0 0 1.5rem 0;
+}
+
+@media (min-width: 768px) {
+  .contact-title {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+  }
+}
+
+.contact-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .contact-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+.contact-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+}
+
+@media (min-width: 768px) {
+  .contact-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 1.5rem;
+  }
+}
+
+.contact-label {
+  font-weight: 600;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+@media (min-width: 768px) {
+  .contact-label {
+    font-size: 1rem;
+  }
+}
+
+.contact-value {
+  font-weight: bold;
+  color: #333;
+  font-size: 1rem;
+}
+
+@media (min-width: 768px) {
+  .contact-value {
+    font-size: 1.125rem;
+  }
+}
+
+/* Next Steps */
+.next-steps {
+  margin-bottom: 3rem;
+}
+
+@media (min-width: 768px) {
+  .next-steps {
+    margin-bottom: 4rem;
+  }
+}
+
+.steps-title {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #333;
+  margin: 0 0 1.5rem 0;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .steps-title {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+  }
+}
+
+.steps-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .steps-grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+}
+
+.step-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1.5rem;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 107, 53, 0.2);
+  transition: all 0.3s ease;
+}
+
+.step-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  border-color: #ff6b35;
+}
+
+@media (min-width: 768px) {
+  .step-item {
+    gap: 1.5rem;
+    padding: 2rem;
+  }
+}
+
+.step-number {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  background: #ff6b35;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.125rem;
+}
+
+@media (min-width: 768px) {
+  .step-number {
+    width: 48px;
+    height: 48px;
+    font-size: 1.25rem;
+  }
+}
+
+.step-content {
+  flex: 1;
+}
+
+.step-title {
+  font-size: 1.125rem;
+  font-weight: bold;
+  color: #333;
+  margin: 0 0 0.5rem 0;
+}
+
+@media (min-width: 768px) {
+  .step-title {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+  }
+}
+
+.step-description {
+  font-size: 0.9rem;
+  color: #666;
+  margin: 0;
+  line-height: 1.5;
+}
+
+@media (min-width: 768px) {
+  .step-description {
+    font-size: 1rem;
+  }
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .action-buttons {
+    flex-direction: row;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+}
+
+.home-button,
+.view-order-button {
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: none;
+  min-width: 200px;
+}
+
+@media (min-width: 768px) {
+  .home-button,
+  .view-order-button {
+    padding: 1.25rem 2.5rem;
+    font-size: 1.1rem;
+  }
+}
+
+.home-button {
+  background: #ff6b35;
+  color: white;
+}
+
+.home-button:hover {
+  background: #ff8c5a;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+}
+
+.view-order-button {
+  background: white;
+  color: #ff6b35;
+  border: 2px solid #ff6b35;
+}
+
+.view-order-button:hover {
+  background: #ff6b35;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+}
+
+/* Responsive adjustments for very large screens */
+@media (min-width: 1400px) {
+  .confirmation-content {
+    max-width: 1000px;
+  }
+}

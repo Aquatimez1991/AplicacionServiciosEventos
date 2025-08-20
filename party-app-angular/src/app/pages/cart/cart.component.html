@@ -1,0 +1,83 @@
+<div class="cart-container">
+  <!-- Header -->
+  <div class="header">
+    <div class="container">
+      <div class="header-content">
+        <button (click)="goBack()" class="back-button">← Volver</button>
+        <h1>Mi Carrito</h1>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="cart-content">
+      <div class="cart-items-container">
+        <!-- Empty Cart -->
+        <div *ngIf="cartItems.length === 0" class="empty-cart">
+          <div class="empty-cart-icon">🛒</div>
+          <h2 class="empty-cart-title">Tu carrito está vacío</h2>
+          <p class="empty-cart-description">
+            Agrega servicios para organizar tu evento perfecto
+          </p>
+          <button (click)="navigateToHome()" class="explore-button">
+            Explorar servicios
+          </button>
+        </div>
+
+        <!-- Cart Items -->
+        <div *ngIf="cartItems.length > 0" class="cart-items">
+          <div *ngFor="let item of cartItems" class="cart-item-card">
+            <div class="cart-item-content">
+              <div class="item-image">
+                <img [src]="item.image" [alt]="item.name" class="item-img" />
+              </div>
+              
+              <div class="item-details">
+                <h3 class="item-name">{{ item.name }}</h3>
+                <p class="item-provider">{{ item.providerName }}</p>
+                
+                <div class="item-controls">
+                  <div class="item-price">
+                    {{ formatPrice(item.price) }}
+                  </div>
+                  
+                  <div class="quantity-controls">
+                    <button (click)="updateQuantity(item.id, item.providerId, item.quantity - 1)" class="quantity-button">
+                      -
+                    </button>
+                    
+                    <span class="quantity-display">{{ item.quantity }}</span>
+                    
+                    <button (click)="updateQuantity(item.id, item.providerId, item.quantity + 1)" class="quantity-button">
+                      +
+                    </button>
+                    
+                    <button (click)="removeItem(item.id, item.providerId)" class="remove-button">
+                      🗑️
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cart Summary -->
+      <div *ngIf="cartItems.length > 0" class="cart-summary">
+        <div class="summary-card">
+          <div class="summary-content">
+            <div class="summary-row">
+              <span class="summary-label">Total:</span>
+              <span class="summary-total">{{ formatPrice(cartTotal) }}</span>
+            </div>
+            
+            <button (click)="navigateToCheckout()" class="checkout-button">
+              Continuar con el pedido
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,73 @@
+<div class="provider-container" *ngIf="provider">
+  <!-- Header Image -->
+  <div class="provider-header-image">
+    <img [src]="provider.image" [alt]="provider.name" class="header-image" />
+    
+    <!-- Back Button -->
+    <button (click)="goBack()" class="back-button">
+      ← Volver
+    </button>
+    
+    <!-- Cart Button -->
+    <button (click)="navigateToCart()" class="cart-button">
+      🛒 ({{ cartItemCount }})
+    </button>
+  </div>
+
+  <div class="container">
+    <!-- Provider Info -->
+    <div class="provider-info-container">
+      <div class="provider-info-content">
+        <h1 class="provider-name">{{ provider.name }}</h1>
+        
+        <div class="provider-stats">
+          <div class="provider-rating">
+            ⭐ {{ provider.rating }} ({{ provider.reviewCount }} reseñas)
+          </div>
+          <div class="provider-delivery">
+            ⏰ {{ provider.deliveryTime }}
+          </div>
+        </div>
+        
+        <div class="provider-location">
+          📍 {{ provider.location }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Services -->
+    <div class="services-container">
+      <div class="services-content">
+        <h2 class="services-title">Servicios disponibles</h2>
+        
+        <div class="services-grid">
+          <div *ngFor="let service of provider.services" class="service-card">
+            <div class="service-content">
+              <div class="service-image">
+                <img [src]="service.image" [alt]="service.name" class="service-img" />
+              </div>
+              
+              <div class="service-details">
+                <h3 class="service-name">{{ service.name }}</h3>
+                <p class="service-description">{{ service.description }}</p>
+                
+                <div class="service-footer">
+                  <div class="service-price-info">
+                    <p class="service-price">{{ formatPrice(service.price) }}</p>
+                    <p *ngIf="service.duration" class="service-duration">
+                      {{ service.duration }}
+                    </p>
+                  </div>
+                  
+                  <button (click)="addToCart(service)" class="add-to-cart-button">
+                    + Agregar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

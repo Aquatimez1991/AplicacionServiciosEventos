@@ -1,0 +1,315 @@
+<div class="profile-container">
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-content">
+        <button (click)="navigateToHome()" class="back-button">← Volver</button>
+        <h1>Mi Perfil</h1>
+        <button (click)="logout()" class="logout-button">🚪 Cerrar Sesión</button>
+      </div>
+    </div>
+
+    <!-- Información del Usuario -->
+    <div class="user-info" *ngIf="currentUser">
+      <div class="user-card">
+        <div class="user-avatar">
+          <img [src]="currentUser.avatar || 'https://via.placeholder.com/150/ff6b35/ffffff?text=U'" [alt]="currentUser.name" />
+        </div>
+        <div class="user-details">
+          <h2>{{ currentUser.name }}</h2>
+          <p class="user-email">{{ currentUser.email }}</p>
+          <p class="user-role">{{ currentUser.role === 'user' ? 'Usuario' : 'Administrador' }}</p>
+          <p class="user-joined" *ngIf="currentUser.createdAt">
+            Miembro desde {{ formatDate(currentUser.createdAt) }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navegación de Secciones -->
+    <div class="section-nav">
+      <button 
+        [class.active]="activeSection === 'profile'" 
+        (click)="setActiveSection('profile')" 
+        class="nav-button"
+      >
+        👤 Perfil
+      </button>
+      <button 
+        [class.active]="activeSection === 'password'" 
+        (click)="setActiveSection('password')" 
+        class="nav-button"
+      >
+        🔒 Contraseña
+      </button>
+      <button 
+        [class.active]="activeSection === 'orders'" 
+        (click)="setActiveSection('orders')" 
+        class="nav-button"
+      >
+        📋 Mis Pedidos
+      </button>
+      <button 
+        [class.active]="activeSection === 'delete'" 
+        (click)="setActiveSection('delete')" 
+        class="nav-button danger"
+      >
+        🗑️ Eliminar Cuenta
+      </button>
+    </div>
+
+    <!-- Mensajes -->
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+    
+    <div *ngIf="successMessage" class="success-message">
+      {{ successMessage }}
+    </div>
+
+    <!-- Sección: Perfil -->
+    <div *ngIf="activeSection === 'profile'" class="section-content">
+      <div class="content-card">
+        <h3>Información Personal</h3>
+        <form (ngSubmit)="updateProfile()" class="profile-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name" class="form-label">Nombre completo *</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                [(ngModel)]="profileData.name"
+                required
+                class="form-input"
+                placeholder="Tu nombre completo"
+                [disabled]="isLoading"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="email" class="form-label">Email *</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                [(ngModel)]="profileData.email"
+                required
+                class="form-input"
+                placeholder="tu@email.com"
+                [disabled]="isLoading"
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone" class="form-label">Teléfono</label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                [(ngModel)]="profileData.phone"
+                class="form-input"
+                placeholder="+56 9 1234 5678"
+                [disabled]="isLoading"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="address" class="form-label">Dirección</label>
+              <input
+                type="text"
+                id="address"
+                name="address"
+                [(ngModel)]="profileData.address"
+                class="form-input"
+                placeholder="Tu dirección completa"
+                [disabled]="isLoading"
+              />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="submit-button" [disabled]="isLoading">
+              <span *ngIf="!isLoading">Actualizar Perfil</span>
+              <span *ngIf="isLoading">Actualizando...</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Sección: Cambiar Contraseña -->
+    <div *ngIf="activeSection === 'password'" class="section-content">
+      <div class="content-card">
+        <h3>Cambiar Contraseña</h3>
+        <form (ngSubmit)="changePassword()" class="password-form">
+          <div class="form-group">
+            <label for="currentPassword" class="form-label">Contraseña actual *</label>
+            <input
+              type="password"
+              id="currentPassword"
+              name="currentPassword"
+              [(ngModel)]="passwordData.currentPassword"
+              required
+              class="form-input"
+              placeholder="Tu contraseña actual"
+              [disabled]="isLoading"
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="newPassword" class="form-label">Nueva contraseña *</label>
+              <input
+                type="password"
+                id="newPassword"
+                name="newPassword"
+                [(ngModel)]="passwordData.newPassword"
+                required
+                class="form-input"
+                placeholder="Mínimo 6 caracteres"
+                [disabled]="isLoading"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="confirmPassword" class="form-label">Confirmar nueva contraseña *</label>
+              <input
+                type="password"
+                id="confirmPassword"
+                name="confirmPassword"
+                [(ngModel)]="passwordData.confirmPassword"
+                required
+                class="form-input"
+                placeholder="Repite la nueva contraseña"
+                [disabled]="isLoading"
+              />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="submit-button" [disabled]="isLoading">
+              <span *ngIf="!isLoading">Cambiar Contraseña</span>
+              <span *ngIf="isLoading">Cambiando...</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Sección: Historial de Pedidos -->
+    <div *ngIf="activeSection === 'orders'" class="section-content">
+      <div class="content-card">
+        <h3>Historial de Pedidos</h3>
+        
+        <div *ngIf="isLoadingOrders" class="loading-state">
+          <div class="spinner"></div>
+          <p>Cargando historial de pedidos...</p>
+        </div>
+
+        <div *ngIf="!isLoadingOrders && orders.length === 0" class="empty-state">
+          <div class="empty-icon">📋</div>
+          <h4>No tienes pedidos aún</h4>
+          <p>Cuando hagas tu primer pedido, aparecerá aquí</p>
+          <button (click)="navigateToHome()" class="explore-button">
+            Explorar servicios
+          </button>
+        </div>
+
+        <div *ngIf="!isLoadingOrders && orders.length > 0" class="orders-list">
+          <div *ngFor="let order of orders" class="order-card">
+            <div class="order-header">
+              <div class="order-info">
+                <h4 class="order-id">{{ order.id }}</h4>
+                <p class="order-date">{{ formatDate(order.createdAt) }}</p>
+                <p class="order-provider" *ngIf="order.user">
+                  Cliente: {{ order.user.name }}
+                </p>
+              </div>
+              <div class="order-status">
+                <span [class]="getOrderStatus(order.status).class">
+                  {{ getOrderStatus(order.status).text }}
+                </span>
+              </div>
+            </div>
+
+            <div class="order-items">
+              <div *ngFor="let item of order.items" class="order-item">
+                <div class="item-info">
+                  <span class="item-name">{{ item.service.name }}</span>
+                  <span class="item-quantity">x{{ item.quantity }}</span>
+                </div>
+                <span class="item-price">{{ formatPrice(item.service.price) }}</span>
+              </div>
+            </div>
+
+            <div class="order-footer">
+              <div class="order-total">
+                <span class="total-label">Total:</span>
+                <span class="total-amount">{{ formatPrice(order.total) }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sección: Eliminar Cuenta -->
+    <div *ngIf="activeSection === 'delete'" class="section-content">
+      <div class="content-card danger-card">
+        <h3>Eliminar Cuenta</h3>
+        <div class="warning-message">
+          <div class="warning-icon">⚠️</div>
+          <div class="warning-content">
+            <h4>Esta acción no se puede deshacer</h4>
+            <p>Al eliminar tu cuenta, perderás permanentemente:</p>
+            <ul>
+              <li>Todos tus datos personales</li>
+              <li>Tu historial de pedidos</li>
+              <li>Tu información de perfil</li>
+              <li>Acceso a la aplicación</li>
+            </ul>
+          </div>
+        </div>
+
+        <form (ngSubmit)="deleteAccount()" class="delete-form">
+          <div class="form-group">
+            <label for="deletePassword" class="form-label">Confirma tu contraseña *</label>
+            <input
+              type="password"
+              id="deletePassword"
+              name="deletePassword"
+              [(ngModel)]="deleteData.password"
+              required
+              class="form-input"
+              placeholder="Ingresa tu contraseña para confirmar"
+              [disabled]="isLoading"
+            />
+          </div>
+
+          <div class="form-group checkbox-group">
+            <label class="checkbox-label">
+              <input
+                type="checkbox"
+                [(ngModel)]="deleteData.confirmDelete"
+                name="confirmDelete"
+                [disabled]="isLoading"
+              />
+              <span class="checkmark"></span>
+              Entiendo que esta acción es permanente y no se puede deshacer
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="delete-button" [disabled]="isLoading">
+              <span *ngIf="!isLoading">Eliminar Cuenta Permanentemente</span>
+              <span *ngIf="isLoading">Eliminando...</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
